@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "FPE PrivateGPT",
+  "version": "1.0.0",
+  "description": "FPT Consulting PrivateGPT - Trợ lý AI nội bộ",
+  "permissions": [
+    "storage",
+    "tabs",
+    "scripting",
+    "cookies"
+  ],
+  "host_permissions": [
+    "https://privategpt.fptconsulting.co.jp/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "FPE PrivateGPT"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://privategpt.fptconsulting.co.jp/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ]
+}

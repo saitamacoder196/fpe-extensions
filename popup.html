@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FPE PrivateGPT</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <div id="header">
+    <div id="logo">🤖 FPE PrivateGPT</div>
+    <span id="status-label">Chưa đăng nhập</span>
+    <div class="dot dot-offline" id="status-dot"></div>
+    <button id="btn-logout">⏻ Đăng xuất</button>
+  </div>
+
+  <!-- ===== VIEW: LOGIN ===== -->
+  <div id="view-login">
+    <div id="login-banner">
+      <span id="banner-text">👉 Đăng nhập trong khung bên dưới</span>
+      <button id="btn-open-tab">🔗 Mở tab mới</button>
+    </div>
+
+    <!-- Waiting screen (khi mở tab ngoài) -->
+    <div id="waiting-wrap">
+      <div class="spinner"></div>
+      <p>⏳ Đang chờ đăng nhập từ tab trình duyệt...</p>
+      <p style="font-size:11px;color:#888">Sau khi đăng nhập thành công, extension sẽ tự cập nhật.</p>
+    </div>
+
+    <!-- iframe nhúng trang đăng nhập -->
+    <iframe
+      id="login-frame"
+      src="https://privategpt.fptconsulting.co.jp/login"
+      sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-top-navigation"
+    ></iframe>
+  </div>
+
+  <!-- ===== VIEW: CHAT ===== -->
+  <div id="view-chat">
+    <div id="messages">
+      <!-- Tin nhắn sẽ được thêm vào đây bởi popup.js -->
+    </div>
+
+    <div id="input-area">
+      <div id="toolbar">
+        <select id="model-select" title="Chọn model AI">
+          <option value="azure-gpt-5.2">GPT 5.2 (Mặc định)</option>
+          <option value="azure-gpt-4.1">GPT 4.1</option>
+          <option value="azure-gpt-4o">GPT 4o</option>
+        </select>
+        <button id="btn-new-chat" title="Cuộc trò chuyện mới">✚ Mới</button>
+      </div>
+      <div id="input-row">
+        <textarea
+          id="msg-input"
+          placeholder="Nhập tin nhắn... (Enter gửi, Shift+Enter xuống dòng)"
+          rows="2"
+        ></textarea>
+        <button id="btn-send" title="Gửi">➤</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
